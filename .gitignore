@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Data the tool writes when it is run from a checkout. It holds customer
+# inventories, logs and the encryption key, and must never be committed.
+data/
+.splunk-deployer/
+*.db
+vault.key
+vault.salt
+
+# Splunk packages and licences are supplied per customer, never stored here.
+*.tgz
+*.lic
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+# Optional: keep Splunk Deployer running on a Linux jump host as a user service.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp packaging/splunk-deployer.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now splunk-deployer
+#   loginctl enable-linger "$USER"      # keep it running after you log out
+#
+# It listens on this machine only. To reach it from your own computer, use an SSH
+# tunnel:  ssh -L 8765:127.0.0.1:8765 you@jump-host   then open http://localhost:8765
+[Unit]
+Description=Splunk Deployer
+After=network-online.target
+
+[Service]
+ExecStart=%h/.splunk-deployer/venv/bin/splunk-deployer --host 127.0.0.1 --port 8765
+Restart=on-failure
+# The data folder holds customer inventories and the encryption key.
+UMask=0077
+
+[Install]
+WantedBy=default.target

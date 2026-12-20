@@ -1,0 +1,11 @@
+# Managed by Splunk Deployer. Sends this node's internal logs to the indexers.
+[indexAndForward]
+index = false
+
+[tcpout]
+defaultGroup = idx_group
+forwardedindex.filter.disable = true
+indexAndForward = false
+
+[tcpout:idx_group]
+server = {{ servers }}

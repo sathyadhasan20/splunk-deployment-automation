@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splunk Deployer</title>
+<link rel="stylesheet" href="/static/vendor/xterm/xterm.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Splunk Deployer</a>
+  <nav id="crumbs" class="crumbs" aria-label="Location"></nav>
+  <span id="version" class="muted small"></span>
+</header>
+<main id="main"><p class="muted pad">Loading…</p></main>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <div id="confirm-body"></div>
+    <div class="row end">
+      <button value="cancel" class="btn">Cancel</button>
+      <button value="ok" class="btn primary" id="confirm-ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- SSH terminal. Not a <dialog>: Escape must reach the shell (vi, less), not close the window. -->
+<div id="term" class="termwrap" hidden>
+  <section class="termbox" role="dialog" aria-modal="true" aria-labelledby="term-title">
+    <div class="termhead">
+      <b id="term-title">Terminal</b>
+      <span id="term-status" class="tag st-running" role="status">connecting</span>
+      <span class="grow"></span>
+      <button class="btn sm" id="term-reconnect" type="button">Reconnect</button>
+      <button class="btn sm" id="term-close" type="button">Close terminal</button>
+    </div>
+    <form id="term-login" class="termlogin" hidden autocomplete="off">
+      <span class="grow small">The stored login did not work. Try another one for this session only; it is not saved.</span>
+      <label>SSH user<input id="term-user" required></label>
+      <label>Password<input id="term-pass" type="password" autocomplete="new-password"></label>
+      <button class="btn sm primary" type="submit">Connect</button>
+    </form>
+    <div id="term-screen"></div>
+    <p class="termfoot small">This session is recorded with the project: what the server prints is saved, keystrokes are not. Type <code>exit</code> or close the window to end it.</p>
+  </section>
+</div>
+
+<script src="/static/vendor/xterm/xterm.js"></script>
+<script src="/static/vendor/xterm/addon-fit.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

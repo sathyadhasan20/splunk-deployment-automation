@@ -1,0 +1,7 @@
+# Managed by Splunk Deployer. Heavy forwarder output, from the deployment SOP.
+[tcpout]
+defaultGroup = idx_group
+
+[tcpout:idx_group]
+server = {{ servers }}
+autoLB = true
