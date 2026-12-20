@@ -19,8 +19,9 @@ First packaged release.
 - **SSH terminal in the page** for troubleshooting a server, with a recorded transcript.
 - **Reports:** web page, PDF and JSON for every run, plus a debug bundle.
 - **Safety:** secrets encrypted on disk and masked in all output, SSH host keys
-  pinned on first contact, the tool answers only to localhost, IP addresses and
-  allowed names.
+  pinned on first contact (a rebuilt server's new key can be accepted from the
+  page), the tool answers only to localhost, IP addresses and allowed names, and
+  refuses changes that come from a page on another site.
 - **Packaging:** `splunk-deployer` command, installers for Linux and Windows,
   tests on both in CI, and a release workflow that builds the installable file.
 

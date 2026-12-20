@@ -150,6 +150,7 @@ splunk_deployer/
   web/                 The page. vendor/xterm is the terminal emulator (MIT), shipped for offline use
 tests/                 Tests that need no server (section 12)
 tools/fetch_xterm.py   Re-fetches the pinned xterm.js files, with checksum verification
+docs/images/           README banner, diagrams (hand-written SVG) and screenshots
 scripts/               install.sh and install.ps1
 packaging/             Optional systemd user unit
 .github/workflows/     tests.yml (Linux and Windows), release.yml (builds the wheel on a version tag)
@@ -368,7 +369,8 @@ deployments and open root-capable shells with the stored logins. The protections
 - It listens on `127.0.0.1` unless started with `--host`.
 - `HostGuard` (in `main.py`) answers only when the `Host` header is `localhost`, an
   IP address, or a name passed with `--allow-host`. This blocks DNS rebinding.
-- `HostGuard` refuses a WebSocket whose `Origin` is another site.
+- `HostGuard` refuses a WebSocket, and any request other than a plain read, whose
+  `Origin` is another site.
 - The terminal needs a one-time ticket that only a same-origin request can get.
 - Secrets are encrypted at rest and masked in all output.
 - SSH host keys are pinned on first contact.

@@ -13,8 +13,8 @@ every server in the inventory.
 - **Address check.** It answers only when addressed as `localhost`, by IP address,
   or by a name given with `--allow-host`. A web page elsewhere cannot reach it
   through a DNS name it controls.
-- **Same-site WebSockets.** Live run events and the terminal refuse connections
-  opened by a page from another site. The terminal also needs a one-time ticket.
+- **Same-site only.** A page from another site cannot change anything, watch a
+  run, or open a terminal. The terminal also needs a one-time ticket.
 - **Secrets encrypted on disk** with a key in the data folder, or with a key
   derived from `SPLUNK_DEPLOYER_PASSPHRASE` that is never written to disk.
 - **Secrets masked** in every log, transcript, report and debug bundle.

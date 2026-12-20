@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-label="Splunk Deployer. Deploy Splunk Enterprise to Linux servers over SSH, from your browser.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7c85"/>
+      <stop offset="1" stop-color="#083f49"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="250" rx="18" fill="url(#bg)"/>
+  <!-- soft rings on the right, purely decorative -->
+  <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2">
+    <circle cx="1090" cy="40" r="90"/><circle cx="1090" cy="40" r="150"/><circle cx="1090" cy="40" r="210"/>
+  </g>
+  <!-- mark: three servers with one status light each, the last one going live -->
+  <g transform="translate(64 62)">
+    <rect width="126" height="126" rx="26" fill="#ffffff" fill-opacity=".12"/>
+    <g fill="#ffffff">
+      <rect x="24" y="27" width="78" height="18" rx="6"/>
+      <rect x="24" y="54" width="78" height="18" rx="6"/>
+      <rect x="24" y="81" width="78" height="18" rx="6"/>
+    </g>
+    <circle cx="36" cy="36" r="4" fill="#1b7548"/>
+    <circle cx="36" cy="63" r="4" fill="#1b7548"/>
+    <circle cx="36" cy="90" r="4" fill="#e5ac4d"/>
+    <g fill="#0b6b73"><rect x="48" y="33" width="42" height="6" rx="3"/><rect x="48" y="60" width="42" height="6" rx="3"/><rect x="48" y="87" width="26" height="6" rx="3"/></g>
+  </g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="224" y="118" font-size="58" font-weight="700" letter-spacing="-.5">Splunk Deployer</text>
+    <text x="226" y="158" font-size="22" fill="#d9f0f2">Deploy Splunk Enterprise to Linux servers over SSH, from your browser.</text>
+  </g>
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="13.5" font-weight="700" fill="#a6dce1" letter-spacing="1.6">
+    <text x="226" y="196">GUIDED SETUP  ·  PRE-FLIGHT CHECKS  ·  LIVE STATUS  ·  SSH TERMINAL  ·  PDF REPORTS</text>
+  </g>
+</svg>

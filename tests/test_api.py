@@ -222,6 +222,11 @@ def test_only_allowed_addresses_are_answered(client, monkeypatch):
     assert client.get("/api/meta", headers={"host": "[::1]:8765"}).status_code == 200
     refused = client.get("/api/meta", headers={"host": "evil.example:8765"})
     assert refused.status_code == 403 and "--allow-host" in refused.json()["detail"]
+    # A page from another site cannot change anything, even where a request needs no body.
+    pid = new_project(client)["id"]
+    cross = client.post(f"/api/projects/{pid}/hosts/h1/forget-key", headers={"origin": "http://evil.example"})
+    assert cross.status_code == 403 and "another site" in cross.json()["detail"]
+    assert client.post(f"/api/projects/{pid}/hosts/h1/forget-key", headers={"origin": "http://localhost"}).status_code == 200
     monkeypatch.setenv("SPLUNK_DEPLOYER_ALLOWED_HOSTS", "jump01.example.com")
     assert client.get("/api/meta", headers={"host": "jump01.example.com:8765"}).status_code == 200
 

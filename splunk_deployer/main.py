@@ -50,7 +50,7 @@ def host_allowed(header: str) -> bool:
 
 
 class HostGuard:
-    """Refuses requests whose Host is not allowed, and WebSockets opened by another site's page."""
+    """Refuses requests whose Host is not allowed, and sockets or changes that come from another site's page."""
 
     def __init__(self, app):
         self.app = app
@@ -64,8 +64,13 @@ class HostGuard:
         if not host_allowed(host):
             reason = (f"'{host_name(host)}' is not an address this tool answers to. Use the machine's IP address, "
                       "or start the tool with --allow-host <name>.")
-        elif scope["type"] == "websocket" and origin and origin.split("://", 1)[-1].lower() != host.lower():
-            reason = "This connection was opened by a page from another site."
+        elif origin and origin.split("://", 1)[-1].lower() != host.lower():
+            # A page from another site may not open a socket here or change anything. Plain reads are
+            # left alone: the browser does not let that page see the answer.
+            if scope["type"] == "websocket":
+                reason = "This connection was opened by a page from another site."
+            elif scope.get("method", "GET") not in ("GET", "HEAD", "OPTIONS"):
+                reason = "This request came from a page on another site."
         if not reason:
             return await self.app(scope, receive, send)
         if scope["type"] == "websocket":

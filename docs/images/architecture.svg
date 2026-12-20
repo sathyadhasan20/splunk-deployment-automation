@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Architecture: a browser talks to one Splunk Deployer process over REST and WebSocket. The process holds the web page, API, run engine, steps, terminal, reports, SSH transport and an encrypted store, and reaches the customer servers over SSH and SFTP. Its data lives in one folder.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#566573"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2152bd"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="#566573"/></marker>
+  </defs>
+  <rect width="1200" height="600" rx="14" fill="#f6f8fa" stroke="#d3dae1"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#15202a">
+    <text x="32" y="44" font-size="20" font-weight="700">Architecture</text>
+    <text x="32" y="67" font-size="13.5" fill="#566573">One Python process on your laptop or a jump host. No agent, and nothing installed on the servers except Splunk.</text>
+
+    <!-- Browser -->
+    <rect x="32" y="150" width="210" height="262" rx="12" fill="#ffffff" stroke="#d3dae1"/>
+    <rect x="32" y="150" width="210" height="34" rx="12" fill="#e9edf1"/><rect x="32" y="170" width="210" height="14" fill="#e9edf1"/>
+    <g fill="#b9c3cc"><circle cx="50" cy="167" r="4.5"/><circle cx="65" cy="167" r="4.5"/><circle cx="80" cy="167" r="4.5"/></g>
+    <text x="137" y="216" font-size="16" font-weight="700" text-anchor="middle">Your browser</text>
+    <text x="137" y="236" font-size="12" fill="#566573" text-anchor="middle">http://localhost:8765</text>
+    <g font-size="13" text-anchor="middle">
+      <rect x="54" y="254" width="166" height="30" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="137" y="274">Setup wizard</text>
+      <rect x="54" y="292" width="166" height="30" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="137" y="312">Live run view</text>
+      <rect x="54" y="330" width="166" height="30" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="137" y="350">SSH terminal</text>
+      <rect x="54" y="368" width="166" height="30" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="137" y="388">Reports and PDF</text>
+    </g>
+
+    <!-- Deployer process -->
+    <rect x="330" y="96" width="530" height="380" rx="14" fill="#ffffff" stroke="#0b6b73" stroke-width="1.6"/>
+    <rect x="330" y="96" width="530" height="44" rx="14" fill="#0b6b73"/><rect x="330" y="124" width="530" height="16" fill="#0b6b73"/>
+    <text x="352" y="124" font-size="16" font-weight="700" fill="#ffffff">Splunk Deployer</text>
+    <text x="838" y="124" font-size="12.5" fill="#cfe9eb" text-anchor="end">one Python process · FastAPI + Uvicorn</text>
+
+    <g font-size="13.5">
+      <!-- row 1 -->
+      <rect x="352" y="160" width="232" height="56" rx="9" fill="#dff0f1" stroke="#0b6b73" stroke-opacity=".4"/>
+      <text x="368" y="184" font-weight="700">Web page</text><text x="368" y="203" font-size="12" fill="#566573">HTML, CSS, JavaScript, xterm.js</text>
+      <rect x="606" y="160" width="232" height="56" rx="9" fill="#dff0f1" stroke="#0b6b73" stroke-opacity=".4"/>
+      <text x="622" y="184" font-weight="700">API</text><text x="622" y="203" font-size="12" fill="#566573">REST, WebSocket, address guard</text>
+      <!-- row 2 -->
+      <rect x="352" y="234" width="150" height="56" rx="9" fill="#f6f8fa" stroke="#d3dae1"/>
+      <text x="368" y="258" font-weight="700">Run engine</text><text x="368" y="277" font-size="12" fill="#566573">order, parallel, gate</text>
+      <rect x="520" y="234" width="150" height="56" rx="9" fill="#f6f8fa" stroke="#d3dae1"/>
+      <text x="536" y="258" font-weight="700">Terminal</text><text x="536" y="277" font-size="12" fill="#566573">tickets, transcripts</text>
+      <rect x="688" y="234" width="150" height="56" rx="9" fill="#f6f8fa" stroke="#d3dae1"/>
+      <text x="704" y="258" font-weight="700">Reports</text><text x="704" y="277" font-size="12" fill="#566573">page, PDF, bundle</text>
+      <!-- row 3 -->
+      <rect x="352" y="308" width="232" height="56" rx="9" fill="#f6f8fa" stroke="#d3dae1"/>
+      <text x="368" y="332" font-weight="700">Steps 1 to 8</text><text x="368" y="351" font-size="12" fill="#566573">check, apply, verify</text>
+      <rect x="606" y="308" width="232" height="56" rx="9" fill="#f6f8fa" stroke="#d3dae1"/>
+      <text x="622" y="332" font-weight="700">Topology rules</text><text x="622" y="351" font-size="12" fill="#566573">roles, thresholds, port matrix</text>
+      <!-- row 4 -->
+      <rect x="352" y="382" width="232" height="72" rx="9" fill="#e3f3ea" stroke="#1b7548" stroke-opacity=".45"/>
+      <text x="368" y="408" font-weight="700">Store and vault</text><text x="368" y="427" font-size="12" fill="#566573">SQLite, secrets encrypted,</text><text x="368" y="443" font-size="12" fill="#566573">masked in every log</text>
+      <rect x="606" y="382" width="232" height="72" rx="9" fill="#e4ebfb" stroke="#2152bd" stroke-opacity=".45"/>
+      <text x="622" y="408" font-weight="700">SSH transport</text><text x="622" y="427" font-size="12" fill="#566573">AsyncSSH: login, sudo, SFTP,</text><text x="622" y="443" font-size="12" fill="#566573">pinned host keys</text>
+    </g>
+    <!-- Servers -->
+    <rect x="948" y="96" width="220" height="380" rx="12" fill="#ffffff" stroke="#d3dae1"/>
+    <text x="1058" y="126" font-size="16" font-weight="700" text-anchor="middle">Customer servers</text>
+    <text x="1058" y="146" font-size="12" fill="#566573" text-anchor="middle">Linux x86-64, SSH, sudo</text>
+    <g font-size="13" text-anchor="middle">
+      <rect x="970" y="166" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="188">Indexers (cluster peers)</text>
+      <rect x="970" y="208" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="230">Cluster manager</text>
+      <rect x="970" y="250" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="272">Search head</text>
+      <rect x="970" y="292" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="314">License manager</text>
+      <rect x="970" y="334" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="356">Monitoring console</text>
+      <rect x="970" y="376" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="398">Deployment server</text>
+      <rect x="970" y="418" width="176" height="34" rx="7" fill="#f6f8fa" stroke="#d3dae1"/><text x="1058" y="440">Heavy forwarders</text>
+    </g>
+
+    <!-- Data folder -->
+    <rect x="330" y="518" width="530" height="56" rx="10" fill="#ffffff" stroke="#d3dae1"/>
+    <text x="352" y="542" font-size="13.5" font-weight="700">Data folder  ~/.splunk-deployer</text>
+    <text x="352" y="561" font-size="12" fill="#566573">projects, run logs, terminal transcripts, encryption key</text>
+
+    <!-- connections -->
+    <g stroke-width="1.6" fill="none">
+      <path d="M246 262H326" stroke="#566573" marker-end="url(#a)" marker-start="url(#b)"/>
+      <path d="M468 456V514" stroke="#566573" marker-end="url(#a)"/>
+      <path d="M840 418H944" stroke="#2152bd" marker-end="url(#c)"/>
+    </g>
+    <g font-size="12" fill="#566573" text-anchor="middle">
+      <text x="286" y="250">REST</text><text x="286" y="282">WebSocket</text>
+      <text x="892" y="404" fill="#2152bd" font-weight="700">SSH</text><text x="892" y="438" fill="#2152bd" font-weight="700">SFTP</text>
+      <text x="536" y="492" text-anchor="start">reads and writes</text>
+    </g>
+  </g>
+</svg>
